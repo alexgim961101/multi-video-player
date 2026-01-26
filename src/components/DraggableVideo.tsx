@@ -66,6 +66,7 @@ export const DraggableVideo = React.forwardRef<DraggableVideoHandle, DraggableVi
         if (videoRef.current) {
             if (video.isPlaying) {
                 videoRef.current.play().catch(() => { });
+                // eslint-disable-next-line react-hooks/set-state-in-effect
                 setIsPlaying(true);
             } else {
                 videoRef.current.pause();
@@ -85,16 +86,7 @@ export const DraggableVideo = React.forwardRef<DraggableVideoHandle, DraggableVi
             if (e.ctrlKey) return;
 
             switch (e.key) {
-                case 'ArrowLeft':
-                    e.preventDefault();
-                    videoRef.current.currentTime = Math.max(0, videoRef.current.currentTime - 10);
-                    setCurrentTime(videoRef.current.currentTime);
-                    break;
-                case 'ArrowRight':
-                    e.preventDefault();
-                    videoRef.current.currentTime = Math.min(duration, videoRef.current.currentTime + 10);
-                    setCurrentTime(videoRef.current.currentTime);
-                    break;
+                // ArrowLeft/ArrowRight는 VideoWorkspace에서 통합 처리 (중복 방지)
                 case 'ArrowUp':
                     e.preventDefault();
                     onUpdate(video.id, { playbackRate: Math.min(10.0, video.playbackRate + 0.1) });
