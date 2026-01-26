@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState, useCallback, useEffect } from 'react';
 import { Upload, FileVideo, Play, Pause, LayoutGrid, Move } from 'lucide-react';
 import type { VideoInstance, LayoutMode, GridConfig } from '../types';
@@ -52,7 +53,7 @@ export const VideoWorkspace: React.FC = () => {
         const dropY = e.clientY - rect.top;
 
         const newVideos: VideoInstance[] = files.map((file, index) => ({
-            id: crypto.randomUUID(),
+            id: self.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`,
             url: URL.createObjectURL(file),
             file,
             // Place at cursor, stacking slightly if multiple
@@ -82,7 +83,7 @@ export const VideoWorkspace: React.FC = () => {
         const file = files[0]; // Only take first file per cell drop
 
         const newVideo: VideoInstance & { cellIndex?: number } = {
-            id: crypto.randomUUID(),
+            id: self.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`,
             url: URL.createObjectURL(file),
             file,
             position: { x: 0, y: 0 },
@@ -329,7 +330,6 @@ export const VideoWorkspace: React.FC = () => {
                 >
                     {Array.from({ length: gridConfig.rows * gridConfig.cols }).map((_, idx) => {
                         // Find video for this cell
-                        // @ts-ignore - using ad-hoc property
                         const video = videos.find((v: any) => v.cellIndex === idx);
 
                         return (
