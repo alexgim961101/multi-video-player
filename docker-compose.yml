@@ -1,0 +1,7 @@
+services:
+  multi-video-player:
+    build: .
+    container_name: multi-video-player
+    ports:
+      - "3000:80"
+    restart: unless-stopped
